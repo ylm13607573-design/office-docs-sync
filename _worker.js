@@ -1493,17 +1493,17 @@ proxies:
 proxy-groups:
   # 主选择器：默认跟随「⚡ 自动选择」，也可手选具体节点或 DIRECT
   - name: "🚀 节点选择"
-  type: select
-  proxies: ["⚡ 自动选择", __NODE_NAMES__, DIRECT]
-- name: "⚡ 自动选择"
-  type: url-test
-  url: "https://www.gstatic.com/generate_204"
-  interval: 150
-  tolerance: 50
-  proxies: [__NODE_NAMES__]
-- name: "🏠 落地选择"
-  type: select
-  proxies: __LANDING_PROXIES__
+    type: select
+    proxies: ["⚡ 自动选择", __NODE_NAMES__, DIRECT]
+  - name: "⚡ 自动选择"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 150
+    tolerance: 50
+    proxies: [__NODE_NAMES__]
+  - name: "🏠 落地选择"
+    type: select
+    proxies: __LANDING_PROXIES__
 
 # ---------------------------------------------------------------------------
 # 8. rule-providers（规则集在线拉取 + 本地缓存，无需内置大文件）

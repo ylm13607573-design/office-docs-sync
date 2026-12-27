@@ -1494,7 +1494,7 @@ proxy-groups:
   # 主选择器：默认跟随「⚡ 自动选择」，也可手选具体节点或 DIRECT
   - name: "🚀 节点选择"
     type: select
-    proxies: ["⚡ 自动选择", __NODE_NAMES__, DIRECT]
+    proxies: ["⚡ 自动选择", "AmneziaWG", "MASQUE H2", "MASQUE H3", __NODE_NAMES__, DIRECT]
   # 延迟自动测速：全部节点里挑当前最快的
   - name: "⚡ 自动选择"
     type: url-test
@@ -1508,7 +1508,113 @@ proxy-groups:
   # 注意：mihomo 的 openvpn 出站只支持 TCP，VPN Gate 侧也只发 IPv4（节点块里 udp: true 仅为内核 outbound 宣告）
   - name: "🏠 落地选择"
     type: select
-    proxies: __LANDING_PROXIES__
+    proxies: ["🚀 节点选择", "🇯🇵 日本", "🇰🇷 韩国", "🇺🇸 美国", "🇻🇳 越南", "🇹🇭 泰国", "🇷🇴 罗马尼亚", "🇷🇺 俄罗斯", "🇧🇾 白俄罗斯", "🇭🇷 克罗地亚", "🇳🇱 荷兰", "🇮🇳 印度", "🇨🇦 加拿大", "🇦🇪 阿拉伯联合酋长国", "🇬🇪 格鲁吉亚", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇦🇺 澳大利亚", "🇸🇬 新加坡", "🇭🇰 香港"]
+  - name: "AmneziaWG"
+    type: select
+    include-all: true
+    filter: "^AmneziaWG-"
+  - name: "MASQUE H2"
+    type: select
+    include-all: true
+    filter: "^MASQUE_H2-"
+  - name: "MASQUE H3"
+    type: select
+    include-all: true
+    filter: "^MASQUE_H3-"
+  - name: "🇯🇵 日本"
+    type: select
+    include-all: true
+    filter: "日本"
+  - name: "🇰🇷 韩国"
+    type: select
+    include-all: true
+    filter: "韩国"
+  - name: "🇺🇸 美国"
+    type: select
+    include-all: true
+    filter: "美国"
+  - name: "🇻🇳 越南"
+    type: select
+    include-all: true
+    filter: "越南"
+  - name: "🇹🇭 泰国"
+    type: select
+    include-all: true
+    filter: "泰国"
+  - name: "🇷🇴 罗马尼亚"
+    type: select
+    include-all: true
+    filter: "罗马尼亚"
+  - name: "🇷🇺 俄罗斯"
+    type: select
+    include-all: true
+    filter: "俄罗斯"
+  - name: "🇧🇾 白俄罗斯"
+    type: select
+    include-all: true
+    filter: "白俄罗斯"
+  - name: "🇭🇷 克罗地亚"
+    type: select
+    include-all: true
+    filter: "克罗地亚"
+  - name: "🇳🇱 荷兰"
+    type: select
+    include-all: true
+    filter: "荷兰"
+  - name: "🇮🇳 印度"
+    type: select
+    include-all: true
+    filter: "印度"
+  - name: "🇨🇦 加拿大"
+    type: select
+    include-all: true
+    filter: "加拿大"
+  - name: "🇦🇪 阿拉伯联合酋长国"
+    type: select
+    include-all: true
+    filter: "阿拉伯联合酋长国"
+  - name: "🇬🇪 格鲁吉亚"
+    type: select
+    include-all: true
+    filter: "格鲁吉亚"
+  - name: "🇬🇧 英国"
+    type: select
+    include-all: true
+    filter: "英国"
+  - name: "🇩🇪 德国"
+    type: select
+    include-all: true
+    filter: "德国"
+  - name: "🇫🇷 法国"
+    type: select
+    include-all: true
+    filter: "法国"
+  - name: "🇦🇺 澳大利亚"
+    type: select
+    include-all: true
+    filter: "澳大利亚"
+  - name: "🇸🇬 新加坡"
+    type: select
+    include-all: true
+    filter: "新加坡"
+  - name: "🇭🇰 香港"
+    type: select
+    include-all: true
+    filter: "香港"
+  - name: "🇯🇵 日本-自动"
+    type: url-test
+    include-all: true
+    filter: "日本"
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+  - name: "🇰🇷 韩国-自动"
+    type: url-test
+    include-all: true
+    filter: "韩国"
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
 
 # ---------------------------------------------------------------------------
 # 8. rule-providers（规则集在线拉取 + 本地缓存，无需内置大文件）
